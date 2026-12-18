@@ -1,0 +1,24 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: mstksg/setup-haskell@v1
+        with:
+          ghc-version: "9.2.5"
+          stack-version: "2.9.3"
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.stack
+            .stack-work
+          key: ${{ runner.os }}-stack-${{ hashFiles('stack.yaml', 'twain.cabal') }}
+          restore-keys: ${{ runner.os }}-stack-
+      - run: stack build --test --no-run-tests
+      - run: stack test
