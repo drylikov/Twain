@@ -1,15 +1,28 @@
-# Twain.
+# Twain
 
-Twain is a tiny web application framework for
-[WAI](http://hackage.haskell.org/package/wai).
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![Haskell](https://img.shields.io/badge/Haskell-5e5086?logo=haskell&logoColor=white)
+[![Build](https://github.com/drylikov/Twain/actions/workflows/ci.yml/badge.svg)](https://github.com/drylikov/Twain/actions/workflows/ci.yml)
 
-- `ResponderM` for composing responses with do notation.
-- Routing with path captures that decompose `ResponderM` into middleware.
-- Parameter parsing from cookies, path, query, and body.
-- Helpers for redirects, headers, status codes, and errors.
+Tiny web application framework for [WAI](https://hackage.haskell.org/package/wai).
+
+Twain gives you just enough structure to build web apps on top of WAI without
+pulling in a full framework: routing, parameter parsing, and an `Either`-like
+monad for composing responses.
+
+## Features
+
+- **`ResponderM`** — compose responses with `do` notation.
+- **Middleware routing** — path captures decompose `ResponderM` into `Middleware`.
+- **Parameter parsing** — from cookies, path, query string, and request body.
+- **Helpers** — redirects, headers, status codes, and error responses.
+
+## Quick start
 
 ```haskell
-{-# language OverloadedStrings #-}
+{-# LANGUAGE OverloadedStrings #-}
+
+module Main where
 
 import Network.Wai.Handler.Warp (run)
 import Web.Twain
@@ -21,8 +34,8 @@ main = do
 
 routes :: [Middleware]
 routes =
-  [ get "/" index
-  , post "/echo/:name" echoName
+  [ get  "/"             index
+  , post "/echo/:name"   echoName
   ]
 
 index :: ResponderM a
@@ -35,4 +48,3 @@ echoName = do
 
 missing :: ResponderM a
 missing = send $ html "Not found..."
-```
