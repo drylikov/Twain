@@ -16,6 +16,7 @@ monad for composing responses.
 - **Middleware routing** — path captures decompose `ResponderM` into `Middleware`.
 - **Parameter parsing** — from cookies, path, query string, and request body.
 - **Helpers** — redirects, headers, status codes, and error responses.
+- Lightweight and WAI-native by design.
 
 ## Quick start
 
