@@ -7,15 +7,18 @@ on:
 
 jobs:
   build:
-    # GHC 9.2-bindist дружит с 22.04; на 24.04 бывает libtinfo.so.5
+    # 22.04: GHC-bindist из resolver'а дружит с libtinfo6; на 24.04 бывают сюрпризы
     runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
+
       - uses: haskell/actions/setup@v2
         with:
-          ghc-version: "9.2.5"
           enable-stack: true
           stack-version: "2.15.7"
+          # GHC ставит сам stack по resolver'у из stack.yaml; ghcup не нужен
+          stack-setup-ghc: true
+
       - uses: actions/cache@v4
         with:
           path: |
@@ -24,5 +27,8 @@ jobs:
           key: ${{ runner.os }}-stack-${{ hashFiles('stack.yaml', 'stack.yaml.lock', 'twain.cabal') }}
           restore-keys: |
             ${{ runner.os }}-stack-
+
       - run: stack build --test --no-run-tests --no-terminal
       - run: stack test --no-terminal
+        extra-deps:
+  - http2-5.3.10@sha256:7c8e645cb89db9643d83daa9c221b076795b9baaa385d525e428707b3766c,11814
