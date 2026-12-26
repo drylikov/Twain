@@ -49,3 +49,8 @@ echoName = do
 
 missing :: ResponderM a
 missing = send $ html "Not found..."
+'''
+
+## License
+
+[MIT](./LICENSE) © [Denis Rylikov](https://github.com/drylikov)
